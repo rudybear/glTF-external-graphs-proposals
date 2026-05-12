@@ -1,0 +1,50 @@
+{
+    "_comment": "Companion to 01-minimal-external-graph.gltf. Spins node 0 on every tick. No bindings required — pointer is hard-coded to /nodes/0 because this graph is tied to that specific host.",
+
+    "asset": { "version": "1.0", "generator": "hand-authored example" },
+    "extensionsUsed": ["KHR_interactivity"],
+
+    "graph": {
+        "types": [
+            { "signature": "float" },
+            { "signature": "float4" }
+        ],
+        "variables": [
+            { "type": 0, "value": [0.0] }
+        ],
+        "declarations": [
+            { "op": "event/onTick" },
+            { "op": "variable/get" },
+            { "op": "variable/set" },
+            { "op": "math/add" },
+            { "op": "pointer/set" }
+        ],
+        "nodes": [
+            { "declaration": 0, "flows": { "out": { "node": 1 } } },
+            {
+                "declaration": 3,
+                "values": {
+                    "a": { "node": 2, "socket": "value" },
+                    "b": { "value": [0.016] }
+                }
+            },
+            {
+                "declaration": 1,
+                "configuration": { "variable": { "value": [0] } }
+            },
+            {
+                "declaration": 2,
+                "configuration": { "variable": { "value": [0] } },
+                "values": { "value": { "node": 1, "socket": "value" } },
+                "flows": { "out": { "node": 4 } }
+            },
+            {
+                "declaration": 4,
+                "configuration": { "pointer": { "value": ["/nodes/0/rotation"] } },
+                "values": {
+                    "value": { "value": [0.0, 0.0, 0.0, 1.0] }
+                }
+            }
+        ]
+    }
+}

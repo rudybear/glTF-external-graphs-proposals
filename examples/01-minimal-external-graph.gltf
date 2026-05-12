@@ -1,0 +1,27 @@
+{
+    "_comment": "Minimal asset that pulls its behavior graph from an external .gig file. Old loaders see an empty no-op graph and load the asset as static.",
+
+    "asset": { "version": "2.0" },
+    "extensionsUsed": ["KHR_interactivity", "KHR_interactivity_external"],
+
+    "scene": 0,
+    "scenes": [{ "nodes": [0] }],
+    "nodes": [{ "name": "cube", "mesh": 0 }],
+    "meshes": [{ "primitives": [{ "attributes": { "POSITION": 0 } }] }],
+
+    "extensions": {
+        "KHR_interactivity": {
+            "graphs": [
+                {
+                    "nodes": [],
+                    "extensions": {
+                        "KHR_interactivity_external": {
+                            "uri": "graphs/cube-spin.gig"
+                        }
+                    }
+                }
+            ],
+            "graph": 0
+        }
+    }
+}

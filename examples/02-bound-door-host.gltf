@@ -1,0 +1,43 @@
+{
+    "_comment": "Host glTF that uses a reusable door-controller external graph, binding logical names to host nodes. The same .gig file is meant to be reused across many different door assets.",
+
+    "asset": { "version": "2.0" },
+    "extensionsUsed": ["KHR_interactivity", "KHR_interactivity_external"],
+
+    "scene": 0,
+    "scenes": [{ "nodes": [0] }],
+    "nodes": [
+        { "name": "frame" },
+        { "name": "doorLeaf", "mesh": 0 },
+        { "name": "doorHandle", "mesh": 1 }
+    ],
+    "meshes": [
+        { "primitives": [{ "attributes": { "POSITION": 0 } }] },
+        { "primitives": [{ "attributes": { "POSITION": 0 } }] }
+    ],
+
+    "extensions": {
+        "KHR_interactivity": {
+            "graphs": [
+                {
+                    "nodes": [],
+                    "extensions": {
+                        "KHR_interactivity_external": {
+                            "uri": "graphs/door-controller.gig",
+                            "mimeType": "application/gltf-interactivity+json",
+                            "bindings": {
+                                "door":   "/nodes/1",
+                                "handle": "/nodes/2"
+                            },
+                            "hash": {
+                                "algorithm": "sha-256",
+                                "value": "0000000000000000000000000000000000000000000000000000000000000000"
+                            }
+                        }
+                    }
+                }
+            ],
+            "graph": 0
+        }
+    }
+}

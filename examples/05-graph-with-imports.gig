@@ -1,0 +1,53 @@
+{
+    "_comment": "A graph file that imports a shared easing library and uses one of its declarations. The imported file contributes a declaration with an EXT_easing semantic — implementations that support EXT_easing run the eased motion; others fall back to the parent spec's no-op rule.",
+
+    "asset": { "version": "1.0" },
+    "extensionsUsed": ["KHR_interactivity", "EXT_easing"],
+
+    "imports": [
+        { "uri": "lib/easing.gig", "as": "ease" }
+    ],
+
+    "bindings": [
+        { "name": "target", "kind": "ref", "description": "Node whose translation we tween." }
+    ],
+
+    "graph": {
+        "types": [
+            { "signature": "float" },
+            { "signature": "float3" }
+        ],
+        "variables": [
+            { "type": 0, "value": [0.0] }
+        ],
+        "declarations": [
+            { "op": "event/onTick" },
+            { "op": "variable/get" },
+            {
+                "op": "ease:math/easeInOutQuad",
+                "extension": "EXT_easing",
+                "inputValueSockets":  { "t": { "type": "float" } },
+                "outputValueSockets": { "value": { "type": "float" } }
+            },
+            { "op": "pointer/set" }
+        ],
+        "nodes": [
+            { "declaration": 0, "flows": { "out": { "node": 3 } } },
+
+            { "declaration": 1, "configuration": { "variable": { "value": [0] } } },
+
+            {
+                "declaration": 2,
+                "values": { "t": { "node": 1, "socket": "value" } }
+            },
+
+            {
+                "declaration": 3,
+                "configuration": { "pointer": { "value": ["{$target}/translation"] } },
+                "values": {
+                    "value": { "node": 2, "socket": "value" }
+                }
+            }
+        ]
+    }
+}

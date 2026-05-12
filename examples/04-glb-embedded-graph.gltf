@@ -1,0 +1,49 @@
+{
+    "_comment": "The graph is embedded inside the .glb binary buffer via bufferView. Single-file delivery without external .gig files. mimeType disambiguates whether the bytes are .gig JSON or .glig binary.",
+
+    "asset": { "version": "2.0" },
+    "extensionsUsed": ["KHR_interactivity", "KHR_interactivity_external"],
+
+    "buffers": [
+        {
+            "byteLength": 8192,
+            "_comment": "GLB-stored buffer — no uri, payload is the GLB BIN chunk"
+        }
+    ],
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 6144,
+            "_comment": "geometry data"
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 6144,
+            "byteLength": 2048,
+            "_comment": "embedded .gig JSON bytes"
+        }
+    ],
+
+    "scene": 0,
+    "scenes": [{ "nodes": [0] }],
+    "nodes": [{ "name": "root", "mesh": 0 }],
+    "meshes": [{ "primitives": [{ "attributes": { "POSITION": 0 } }] }],
+
+    "extensions": {
+        "KHR_interactivity": {
+            "graphs": [
+                {
+                    "nodes": [],
+                    "extensions": {
+                        "KHR_interactivity_external": {
+                            "bufferView": 1,
+                            "mimeType": "application/gltf-interactivity+json"
+                        }
+                    }
+                }
+            ],
+            "graph": 0
+        }
+    }
+}

@@ -1,0 +1,72 @@
+{
+    "_comment": "Reusable door controller. Declares two host bindings (door, handle) and uses {$door}/{$handle} placeholders in its pointer templates. The host glTF substitutes these at resolve time.",
+
+    "asset": { "version": "1.0", "generator": "hand-authored example" },
+    "extensionsUsed": ["KHR_interactivity"],
+
+    "bindings": [
+        { "name": "door",   "kind": "ref", "description": "The rotating door leaf node." },
+        { "name": "handle", "kind": "ref", "description": "The grabbable handle node." }
+    ],
+
+    "graph": {
+        "types": [
+            { "signature": "bool" },
+            { "signature": "float4" }
+        ],
+        "variables": [
+            { "type": 0, "value": [false] }
+        ],
+        "events": [
+            { "id": "doorOpened" },
+            { "id": "doorClosed" }
+        ],
+        "declarations": [
+            { "op": "event/onStart" },
+            { "op": "variable/get" },
+            { "op": "flow/branch" },
+            { "op": "pointer/interpolate" },
+            { "op": "variable/set" },
+            { "op": "event/send" }
+        ],
+        "nodes": [
+            { "declaration": 0, "flows": { "out": { "node": 2 } } },
+
+            { "declaration": 1, "configuration": { "variable": { "value": [0] } } },
+
+            {
+                "declaration": 2,
+                "values": { "condition": { "node": 1, "socket": "value" } },
+                "flows": {
+                    "true":  { "node": 3 },
+                    "false": { "node": 4 }
+                }
+            },
+
+            {
+                "declaration": 3,
+                "configuration": { "pointer": { "value": ["{$door}/rotation"] } },
+                "values": {
+                    "target":   { "value": [0.0, 0.0, 0.0, 1.0] },
+                    "duration": { "value": [0.4] }
+                },
+                "flows": { "out": { "node": 5 } }
+            },
+
+            {
+                "declaration": 3,
+                "configuration": { "pointer": { "value": ["{$door}/rotation"] } },
+                "values": {
+                    "target":   { "value": [0.0, 0.707, 0.0, 0.707] },
+                    "duration": { "value": [0.4] }
+                },
+                "flows": { "out": { "node": 5 } }
+            },
+
+            {
+                "declaration": 5,
+                "configuration": { "event": { "value": [0] } }
+            }
+        ]
+    }
+}

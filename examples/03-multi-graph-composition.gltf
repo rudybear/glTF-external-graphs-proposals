@@ -1,0 +1,50 @@
+{
+    "_comment": "Host with two graphs: an inline fallback and an external main. New (L2) loaders prefer the external one; old (L1) loaders fall back to the inline one. The graph selector points at the fallback so L1 still does something useful.",
+
+    "asset": { "version": "2.0" },
+    "extensionsUsed": ["KHR_interactivity", "KHR_interactivity_external"],
+
+    "scene": 0,
+    "scenes": [{ "nodes": [0] }],
+    "nodes": [{ "name": "root" }],
+
+    "extensions": {
+        "KHR_interactivity": {
+            "graphs": [
+                {
+                    "_comment": "L1 fallback — logs a notice that the asset needs an L2 loader",
+                    "declarations": [
+                        { "op": "event/onStart" },
+                        { "op": "debug/log" }
+                    ],
+                    "nodes": [
+                        { "declaration": 0, "flows": { "out": { "node": 1 } } },
+                        {
+                            "declaration": 1,
+                            "values": {
+                                "message": { "value": ["This asset's full behavior requires KHR_interactivity_external."] }
+                            }
+                        }
+                    ]
+                },
+
+                {
+                    "_comment": "L2 main — external configurator graph",
+                    "nodes": [],
+                    "extensions": {
+                        "KHR_interactivity_external": {
+                            "uri": "graphs/product-configurator.gig",
+                            "bindings": {
+                                "displayRoot": "/nodes/0"
+                            },
+                            "fallback": 0
+                        }
+                    }
+                }
+            ],
+
+            "_comment_graph": "Selector points at the inline fallback. L2 loaders override and prefer the external graph per the rule in 0006-compatibility-analysis.md § L2 default-selection override.",
+            "graph": 0
+        }
+    }
+}
